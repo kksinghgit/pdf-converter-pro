@@ -1,0 +1,33 @@
+{
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "^3.11.174",
+    "tesseract.js": "^5.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "main": "main.js",
+  "build": {
+    "appId": "com.pdfconvertersuite.app",
+    "productName": "PDF Converter Pro",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "name": "pdf-converter-pro",
+  "version": "1.0.0",
+  "description": "Offline PDF and Bank Statement Converter",
+  "author": "PDF Converter Suite"
+}
