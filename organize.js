@@ -93,13 +93,13 @@ function renderGrid() {
 
     const label = document.createElement('div');
     label.className = 'page-label';
-    label.textContent = `Page ${item.origIndex + 1}${item.rotation ? ` (${item.rotation}Â°)` : ''}`;
+    label.textContent = `Page ${item.origIndex + 1}${item.rotation ? ` (${item.rotation}\u00B0)` : ''}`;
 
     const controls = document.createElement('div');
     controls.className = 'page-controls';
     controls.innerHTML = `
-      <button type="button" title="Rotate Left 90Â°" data-act="left">&#8634;</button>
-      <button type="button" title="Rotate Right 90Â°" data-act="right">&#8635;</button>
+      <button type="button" title="Rotate Left 90\u00B0" data-act="left">&#8634;</button>
+      <button type="button" title="Rotate Right 90\u00B0" data-act="right">&#8635;</button>
       <button type="button" class="del-btn" title="Delete Page" data-act="del">&times;</button>
     `;
 
@@ -195,3 +195,4 @@ savePdfBtn.addEventListener('click', async () => {
     savePdfBtn.disabled = false;
   }
 });
+

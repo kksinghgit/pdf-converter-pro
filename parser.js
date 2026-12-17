@@ -1,6 +1,6 @@
 ﻿function structureBankRows(rows) {
-  const dateRx = /^(\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-][A-Za-z]{3,9},?[\s\-]\d{2,4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{2,4})/;
-  const amtRx = /^[\$\€\£\₹]?\s*-?\d{1,3}(?:,\d{2,3})*(?:\.\d{2})(?:\s*(?:CR|DR))?$/i;
+  const dateRx = /^(\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-\/]?[A-Za-z]{3,9},?[\s\-\/]?\d{2,4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{2,4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/;
+  const amtRx = /^[\$\â‚¬\Â£\â‚¹]?\s*-?\d{1,3}(?:,\d{2,3})*(?:\.\d{1,2})?(?:\s*(?:CR|DR)\.?)?$/i;
   const stopRx = /^(opening balance|closing balance|brought forward|carried forward|statement summary|total\b|page\s+\d+\s+of)/i;
 
   const grouped = [];
@@ -26,24 +26,36 @@
 
   grouped.forEach(toks => {
     const amts = [], desc = [];
-    for (let i = 1; i < toks.length; i++) (amtRx.test(toks[i]) ? amts : desc).push(toks[i]);
+    let startIdx = 1;
+    // Skip secondary Value Date column common in SBI, HDFC, ICICI, Axis statements
+    if (toks.length > 2 && dateRx.test((toks[1] || '').trim())) {
+      startIdx = 2;
+    }
+    for (let i = startIdx; i < toks.length; i++) {
+      (amtRx.test((toks[i] || '').trim()) ? amts : desc).push(toks[i]);
+    }
     if (!amts.length) return;
 
-    const num = s => parseFloat(s.replace(/[\$\€\£\₹,\s]/g, '').replace(/(CR|DR)$/i, ''));
+    const num = s => parseFloat(s.replace(/[\$\â‚¬\Â£\â‚¹,\s]/g, '').replace(/(CR|DR)\.?$/i, ''));
+    const parseBal = s => {
+      const val = num(s);
+      return /DR\.?$/i.test(s.trim()) ? -Math.abs(val) : val;
+    };
+
     let deb = '', cred = '', bal = '';
 
     if (amts.length >= 3) {
       const d = Math.abs(num(amts.at(-3))), c = Math.abs(num(amts.at(-2)));
-      bal = num(amts.at(-1));
+      bal = parseBal(amts.at(-1));
       if (d > 0) deb = d;
       if (c > 0) cred = c;
     } else if (amts.length === 2) {
       const rawT = num(amts[0]);
       const t = Math.abs(rawT);
-      bal = num(amts[1]);
-      if (/CR$/i.test(amts[0]) || (prevBal !== null && bal > prevBal + 0.001)) {
+      bal = parseBal(amts[1]);
+      if (/CR\.?$/i.test(amts[0].trim()) || (prevBal !== null && bal > prevBal + 0.001)) {
         cred = t;
-      } else if (/DR$/i.test(amts[0]) || rawT < 0 || (prevBal !== null && bal < prevBal - 0.001)) {
+      } else if (/DR\.?$/i.test(amts[0].trim()) || rawT < 0 || (prevBal !== null && bal < prevBal - 0.001)) {
         deb = t;
       } else {
         deb = t;
@@ -51,7 +63,7 @@
     } else {
       const rawT = num(amts[0]);
       const t = Math.abs(rawT);
-      if (/CR$/i.test(amts[0])) cred = t;
+      if (/CR\.?$/i.test(amts[0].trim())) cred = t;
       else deb = t;
     }
 

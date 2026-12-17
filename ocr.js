@@ -20,10 +20,22 @@
       const result = await worker.recognize(canvas);
 
       result.data.lines.forEach(line => {
-        const text = line.text.trim();
-        if (!text) return;
-        const cells = text.split(/\s{2,}/).map(s => s.trim()).filter(Boolean);
-        ocrRows.push(cells.length > 1 ? cells : [text]);
+        const words = (line.words || []).filter(w => w.text && w.text.trim());
+        if (!words.length) return;
+        const cells = [];
+        let curCell = words[0].text.trim();
+        for (let w = 1; w < words.length; w++) {
+          const gap = words[w].bbox.x0 - words[w - 1].bbox.x1;
+          const charWidth = (words[w].bbox.x1 - words[w].bbox.x0) / Math.max(1, words[w].text.length);
+          if (gap > Math.max(18, charWidth * 1.8)) {
+            cells.push(curCell);
+            curCell = words[w].text.trim();
+          } else {
+            curCell += ' ' + words[w].text.trim();
+          }
+        }
+        cells.push(curCell);
+        ocrRows.push(cells);
       });
       page.cleanup();
     }
