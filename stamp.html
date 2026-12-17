@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Add Page Numbers &amp; Watermark to PDF â€” Stamp PDFs in Browser</title>
+  <meta name="description" content="Stamp custom diagonal text watermarks and automatic page numbers onto PDF documents locally in your browser. 100% private, zero uploads." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/stamp.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf-lib.min.js" defer></script>
+  <style>
+    .options-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px; margin: 16px 0;
+    }
+    .opt-card {
+      padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .opt-card h3 { margin: 0; font-size: 1rem; color: #0f172a; }
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label { font-size: 0.84rem; font-weight: 600; color: #334155; }
+    .opt-row input[type="text"], .opt-row select, .opt-row input[type="number"] {
+      padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; background: #fff;
+    }
+    .opt-row input[type="range"] { width: 100%; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">PDF to Excel &amp; Accounting</a>
+    <a href="word.html">PDF to Word</a>
+    <a href="jpeg.html">PDF to JPEG</a>
+    <a href="compress.html">Compress PDF</a>
+    <a href="merge.html">Merge PDF</a>
+    <a href="split.html">Split PDF</a>
+    <a href="img-to-pdf.html">Images to PDF</a>
+    <a href="organize.html">Rotate &amp; Delete</a>
+    <a href="stamp.html" class="active">Page Numbers &amp; Watermark</a>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Add Page Numbers &amp; Watermark</h1>
+      <p class="subtitle">Stamp custom text watermarks and automatic page numbers onto every page. 100% browser-based.</p>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your PDF here</strong> or click to browse</p>
+        <span class="hint">Supports multi-page PDFs, reports, invoices &amp; contracts</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div class="options-grid">
+        <div class="opt-card">
+          <label style="font-weight:700; color:#0f172a;">
+            <input type="checkbox" id="enablePageNum" checked /> Enable Page Numbers
+          </label>
+          <div class="opt-row">
+            <label for="pageNumFormat">Format</label>
+            <select id="pageNumFormat">
+              <option value="page-of">Page 1 of N</option>
+              <option value="num-only">1, 2, 3...</option>
+              <option value="slash">1 / N</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label for="pageNumPos">Position</label>
+            <select id="pageNumPos">
+              <option value="bottom-center">Bottom Center</option>
+              <option value="bottom-right" selected>Bottom Right</option>
+              <option value="bottom-left">Bottom Left</option>
+              <option value="top-right">Top Right</option>
+              <option value="top-center">Top Center</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label for="startNum">Start Numbering At</label>
+            <input type="number" id="startNum" value="1" min="1" />
+          </div>
+        </div>
+
+        <div class="opt-card">
+          <label style="font-weight:700; color:#0f172a;">
+            <input type="checkbox" id="enableWatermark" checked /> Enable Text Watermark
+          </label>
+          <div class="opt-row">
+            <label for="watermarkText">Watermark Text</label>
+            <input type="text" id="watermarkText" value="CONFIDENTIAL" placeholder="e.g. DRAFT, PAID, COPY" />
+          </div>
+          <div class="opt-row">
+            <label for="watermarkOpacity">Opacity (<span id="opacityVal">25%</span>)</label>
+            <input type="range" id="watermarkOpacity" min="5" max="80" value="25" />
+          </div>
+          <div class="opt-row">
+            <label for="watermarkColor">Color</label>
+            <select id="watermarkColor">
+              <option value="gray" selected>Neutral Gray</option>
+              <option value="red">Red (Urgent / Confidential)</option>
+              <option value="blue">Blue (Official / Copy)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="status"></div>
+
+      <div id="summaryCards" class="summary-cards" style="display:none;">
+        <div class="card"><span>Loaded File</span><strong id="statFile" style="font-size:0.95rem; word-break:break-all;">-</strong></div>
+        <div class="card credit"><span>Total Pages</span><strong id="statPages">0</strong></div>
+      </div>
+
+      <div class="btn-group">
+        <button id="stampBtn" disabled>Apply &amp; Download PDF</button>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="promo-card" style="margin-bottom:16px;">
+        <h3>100% Local Processing</h3>
+        <p>Zero server uploads. Your contracts, invoices, and PDFs stay strictly in your browser memory.</p>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="stamp.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+</body>
+</html>
