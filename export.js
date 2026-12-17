@@ -184,3 +184,4 @@ function downloadJsonFile(rows, baseName, isBank) {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
   triggerDownload(blob, baseName + '.json');
 }
+

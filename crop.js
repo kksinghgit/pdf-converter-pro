@@ -49,7 +49,7 @@ function syncCropBoxUI() {
   cropBox.style.top = `${cropRect.y * 100}%`;
   cropBox.style.width = `${cropRect.w * 100}%`;
   cropBox.style.height = `${cropRect.h * 100}%`;
-  cropDimBadge.textContent = `${Math.round(cropRect.w * 100)}% Ã— ${Math.round(cropRect.h * 100)}%`;
+  cropDimBadge.textContent = `${Math.round(cropRect.w * 100)}% × ${Math.round(cropRect.h * 100)}%`;
 }
 
 // --- Interactive Drag & Resize on Crop Box ---
@@ -262,3 +262,4 @@ function triggerDownload(bytes) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
