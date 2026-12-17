@@ -12,10 +12,27 @@
 </head>
 <body>
   <nav class="top-nav">
-    <a href="index.html">PDF to Excel &amp; Accounting</a>
-    <a href="word.html">PDF to Word</a>
-    <a href="jpeg.html">PDF to JPEG</a>
-    <a href="compress.html" class="active">Compress PDF</a><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="img-to-pdf.html">Images to PDF</a><a href="organize.html">Rotate &amp; Delete</a><a href="stamp.html">Page Numbers &amp; Watermark</a>
+    <a href="index.html" class="nav-brand">PDF Suite</a>
+    <button type="button" class="mobile-toggle" aria-label="Toggle Menu">&#9776; Tools</button>
+    <div class="nav-links">
+      <a href="index.html">PDF to Excel</a>
+      <a href="compress.html" class="active">Compress</a>
+      <a href="merge.html">Merge</a>
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-btn">All 9 PDF Tools &#9662;</button>
+        <div class="dropdown-menu">
+        <a href="index.html"><span class="tool-title">PDF to Excel</span><span class="tool-desc">Bank statements & tables to XLSX/CSV</span></a>
+        <a href="word.html"><span class="tool-title">PDF to Word</span><span class="tool-desc">Editable DOCX document export</span></a>
+        <a href="jpeg.html"><span class="tool-title">PDF to JPEG</span><span class="tool-desc">Render pages as high-res images</span></a>
+        <a href="compress.html" class="active"><span class="tool-title">Compress PDF</span><span class="tool-desc">Shrink PDF file size locally</span></a>
+        <a href="merge.html"><span class="tool-title">Merge PDF</span><span class="tool-desc">Combine & reorder multiple PDFs</span></a>
+        <a href="split.html"><span class="tool-title">Split PDF</span><span class="tool-desc">Extract ranges or burst to ZIP</span></a>
+        <a href="img-to-pdf.html"><span class="tool-title">Images to PDF</span><span class="tool-desc">JPG, PNG & WebP photos to PDF</span></a>
+        <a href="organize.html"><span class="tool-title">Rotate & Delete</span><span class="tool-desc">Fix sideways scans & remove pages</span></a>
+        <a href="stamp.html"><span class="tool-title">Page Numbers & Stamp</span><span class="tool-desc">Add watermarks & page numbering</span></a>
+        </div>
+      </div>
+    </div>
   </nav>
 
   <div class="app-layout">
@@ -69,8 +86,10 @@
     <a href="privacy.html">Privacy Policy</a>
     <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
   </footer>
+  <script src="nav.js" defer></script>
 </body>
 </html>
+
 
 
 
