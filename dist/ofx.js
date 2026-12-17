@@ -19,3 +19,5 @@ function downloadOfxFile(rows, name, curr='USD') {
 function downloadJsonFile(rows, name) {
   triggerDownload(new Blob([JSON.stringify(rows, null, 2)], {type:'application/json'}), name + '.json');
 }
+
+

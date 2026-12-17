@@ -76,5 +76,6 @@ document.querySelectorAll('input[name="parseMode"]').forEach(r => r.onchange = e
 document.getElementById('downloadExcelBtn').onclick = () => { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(finalRows), 'Data'); triggerDownload(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]), baseFileName + '.xlsx'); };
 document.getElementById('downloadCsvBtn').onclick = () => triggerDownload(new Blob([XLSX.utils.sheet_to_csv(XLSX.utils.aoa_to_sheet(finalRows))],{type:'text/csv'}), baseFileName + '.csv');
 document.getElementById('downloadOfxBtn').onclick = () => { try { const c = prompt('Currency (USD, EUR, GBP, INR):','USD'); if (c) downloadOfxFile(finalRows, baseFileName, c.toUpperCase()); } catch(e){ setStatus(e.message,'#dc2626'); } };
-document.getElementById('downloadJsonBtn').onclick = () => downloadJsonFile(finalRows, baseFileName);
+document.getElementById('downloadJsonBtn').onclick = () => downloadJsonFile(finalRows, baseFileName, isBankMode);
+
 
