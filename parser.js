@@ -1,6 +1,6 @@
 ﻿function structureBankRows(rows) {
   const dateRx = /^(\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-\/]?[A-Za-z]{3,9},?[\s\-\/]?\d{2,4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{2,4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/;
-  const amtRx = /^[\$\â‚¬\Â£\â‚¹]?\s*-?\d{1,3}(?:,\d{2,3})*(?:\.\d{1,2})?(?:\s*(?:CR|DR)\.?)?$/i;
+  const amtRx = /^[\$\u20AC\u00A3\u20B9]?\s*-?\d{1,3}(?:,\d{2,3})*(?:\.\d{1,2})?(?:\s*(?:CR|DR)\.?)?$/i;
   const stopRx = /^(opening balance|closing balance|brought forward|carried forward|statement summary|total\b|page\s+\d+\s+of)/i;
 
   const grouped = [];
@@ -36,7 +36,7 @@
     }
     if (!amts.length) return;
 
-    const num = s => parseFloat(s.replace(/[\$\â‚¬\Â£\â‚¹,\s]/g, '').replace(/(CR|DR)\.?$/i, ''));
+    const num = s => parseFloat(s.replace(/[\$\u20AC\u00A3\u20B9,\s]/g, '').replace(/(CR|DR)\.?$/i, ''));
     const parseBal = s => {
       const val = num(s);
       return /DR\.?$/i.test(s.trim()) ? -Math.abs(val) : val;
