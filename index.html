@@ -1,18 +1,50 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free PDF & Bank Statement to Excel Converter</title><meta name="description" content="Convert PDF statements to Excel, CSV, QuickBooks OFX & JSON locally in your browser." /><link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/" />
+  <title>Edit PDF Online for Free &mdash; Browser-Based PDF Editor</title>
+  <meta name="description" content="Add text, cover typos, highlight, and draw on PDF pages entirely in your browser. Your files never leave your device." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/" />
   <link rel="stylesheet" href="style.css" />
   <script src="pdf.min.js" defer></script>
-  <script src="xlsx.full.min.js" defer></script><script src="tesseract.min.js" defer></script>
+  <script src="pdf-lib.min.js" defer></script>
+  <style>
+    .edit-workspace { display: none; margin-top: 16px; }
+    .edit-toolbar {
+      padding: 14px 16px; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 8px; margin-bottom: 14px;
+    }
+    .edit-mode-btn[aria-pressed="true"] { background: #0f172a; }
+    .page-nav-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 10px 14px; background: #0f172a; color: #fff; border-radius: 8px 8px 0 0;
+    }
+    .page-nav-bar button {
+      padding: 5px 11px; background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; cursor: pointer;
+    }
+    .page-nav-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pdf-stage-wrap {
+      position: relative; background: #e2e8f0; border: 1px solid #cbd5e1; border-top: none;
+      border-radius: 0 0 8px 8px; padding: 14px; overflow: auto; text-align: center;
+    }
+    .pdf-stage {
+      position: relative; display: inline-block; max-width: 100%;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.15); background: #fff; vertical-align: top;
+    }
+    #pdfCanvas { display: block; width: 100%; height: auto; }
+    @media (max-width: 960px) {
+      .app-layout { align-items: stretch; }
+    }
+  </style>
 </head>
-<body><nav class="top-nav">
+<body>
+  <nav class="top-nav">
     <a href="index.html" class="nav-brand">PDF Suite</a>
     <button type="button" class="mobile-toggle" aria-label="Toggle Menu">&#9776; Tools</button>
     <div class="nav-links">
-      <a href="edit.html">Edit PDF</a>
+      <a href="index.html" class="active">Edit PDF</a>
       <a href="word.html">Word</a>
       <a href="jpeg.html">JPEG</a>
       <a href="compress.html">Compress</a>
@@ -26,73 +58,92 @@
       <a href="crop.html">Crop &amp; Labels</a>
       <a href="grayscale.html">Grayscale</a>
       <a href="flatten.html">Flatten</a>
-      <a href="index.html" class="active">PDF to Excel</a>
+      <a href="excel.html">PDF to Excel</a>
     </div>
   </nav>
-  <div class="app-layout"><div class="main-panel">
-    <h1>PDF & Bank Statement to Excel</h1>
-    <p class="subtitle">100% browser-based. Your financial data never leaves your device.</p>
 
-    <div class="mode-bar">
-      <label><input type="radio" name="parseMode" value="bank" checked /> Smart Bank Statement (Date, Debit, Credit, Balance)</label>
-      <label><input type="radio" name="parseMode" value="raw" /> Raw PDF Table</label>
-    </div>
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Edit PDF Document</h1>
+      <p class="subtitle">Add text, cover typos, highlight important areas, or draw on your PDF. Everything stays in your browser.</p>
 
-    <div id="dropZone" class="drop-zone">
-      <p><strong>Drop your PDF statement here</strong> or click to browse</p>
-      <span class="hint">Supports global bank e-statements &amp; password-protected PDFs</span>
-      <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
-    </div>
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose or drop a PDF to edit">
+        <p><strong>Drop your PDF here</strong> or click to browse</p>
+        <span class="hint">Your PDF is processed locally and never uploaded</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
 
-    <div id="passwordBox" class="password-box" style="display:none;">
-      <input type="password" id="pdfPassword" placeholder="Enter PDF password" />
-      <button id="unlockBtn" type="button">Unlock PDF</button>
-    </div>
+      <div id="status" role="status" aria-live="polite"></div>
 
-    <div id="status"></div>
+      <div id="editWorkspace" class="edit-workspace">
+        <div class="edit-toolbar">
+          <div class="edit-controls" role="group" aria-label="Editing modes">
+            <button type="button" class="edit-mode-btn" data-mode="text" aria-pressed="true">Add Text</button>
+            <button type="button" class="edit-mode-btn" data-mode="whiteout" aria-pressed="false">Whiteout / Cover</button>
+            <button type="button" class="edit-mode-btn" data-mode="highlight" aria-pressed="false">Highlight</button>
+            <button type="button" class="edit-mode-btn" data-mode="draw" aria-pressed="false">Freehand Draw</button>
+          </div>
+          <div class="edit-controls">
+            <label for="editText">Text</label>
+            <input type="text" id="editText" placeholder="Type text, then click the page" maxlength="500" />
+            <label for="fontSize">Font size</label>
+            <input type="number" id="fontSize" min="6" max="96" value="18" />
+            <label for="editColor">Color</label>
+            <input type="color" id="editColor" value="#1d4ed8" aria-label="Text and drawing color" />
+            <button type="button" id="undoBtn" class="btn-secondary" disabled>Undo</button>
+          </div>
+        </div>
 
-    <div id="summaryCards" class="summary-cards" style="display:none;">
-      <div class="card"><span>Transactions</span><strong id="statCount">0</strong></div>
-      <div class="card debit"><span>Total Debit</span><strong id="statDebit">0.00</strong></div>
-      <div class="card credit"><span>Total Credit</span><strong id="statCredit">0.00</strong></div>
-    </div>
+        <div class="page-nav-bar">
+          <div>
+            <button type="button" id="prevPageBtn" disabled>&larr; Previous</button>
+            <span id="pageIndicator" style="margin:0 10px; font-size:0.9rem;">Page 1 of 1</span>
+            <button type="button" id="nextPageBtn" disabled>Next &rarr;</button>
+          </div>
+          <span style="font-size:0.82rem; color:#cbd5e1;">Edits apply to the current page</span>
+        </div>
 
-    <div class="btn-group">
-      <button id="downloadExcelBtn" disabled>Download Excel (.xlsx)</button>
-      <button id="downloadCsvBtn" disabled>Download CSV (.csv)</button><button id="downloadOfxBtn" disabled>QuickBooks / Xero (.ofx)</button><button id="downloadJsonBtn" disabled>Download JSON (.json)</button>
-    </div>
+        <div class="pdf-stage-wrap">
+          <div id="pdfStage" class="pdf-stage">
+            <canvas id="pdfCanvas" aria-hidden="true"></canvas>
+            <canvas id="editOverlay" aria-label="PDF page editing canvas"></canvas>
+          </div>
+        </div>
 
-    <div id="previewWrapper" class="preview-wrapper" style="display:none;">
-      <h3>Preview (<span id="rowCount">0</span> rows)</h3>
-      <div class="table-scroll">
-        <table id="previewTable"></table>
+        <div class="btn-group" style="margin-top:16px;">
+          <button type="button" id="downloadEditedBtn" disabled>Download Edited PDF</button>
+        </div>
       </div>
     </div>
-  </div>
+
     <aside class="ad-sidebar">
       <div class="promo-card" style="margin-bottom:16px;">
-        <h3>100% Local Processing</h3>
-        <p>Zero server uploads. Your bank statements and PDFs stay strictly in your browser memory.</p>
+        <h3>100% Local &amp; Private</h3>
+        <p>Your documents and edits stay strictly in your browser memory&mdash;zero server uploads.</p>
       </div>
       <div class="promo-card">
-        <h3>Want Desktop Application?</h3><p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p><a href="download.html" class="promo-btn">Click Here</a>
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
       </div>
     </aside>
   </div>
-  <script src="ocr.js" defer></script><script src="jszip.min.js" defer></script><script src="export.js" defer></script><script src="parser.js" defer></script><script src="app.js" defer></script>
-  <section class="tools-showcase" aria-label="All PDF Tools">
+
+  <script src="edit.js" defer></script>
+  <script src="nav.js" defer></script>
+<section class="tools-showcase" aria-label="All PDF Tools">
     <div class="tools-showcase-header">
       <h2>Complete Browser-Based PDF Suite (15 Free Tools)</h2>
       <p>Every tool runs 100% locally in your browser&mdash;no file uploads, no size limits, and complete privacy.</p>
     </div>
     <div class="tools-grid">
-      <a href="edit.html" class="tool-card">
+      <a href="index.html" class="tool-card current-tool">
         <div>
-          <div class="tool-card-top"><span class="tool-badge">Edit</span></div>
+          <div class="tool-card-top"><span class="tool-badge">Active Tool</span></div>
           <h3>Edit PDF Document</h3>
           <p>Add text, cover typos, highlight content, and draw on PDF pages entirely in your browser.</p>
         </div>
-        <span class="tool-card-link">Open Tool &rarr;</span>
+        <span class="tool-card-link">Using Now &rarr;</span>
       </a>
       <a href="word.html" class="tool-card">
         <div>
@@ -192,17 +243,23 @@
         </div>
         <span class="tool-card-link">Open Tool &rarr;</span>
       </a>
-      <a href="index.html" class="tool-card current-tool">
+      <a href="excel.html" class="tool-card">
         <div>
-          <div class="tool-card-top"><span class="tool-badge">Active Tool</span></div>
+          <div class="tool-card-top"><span class="tool-badge">Convert</span></div>
           <h3>PDF to Excel &amp; Accounting</h3>
           <p>Extract bank statements and tables into clean Excel (.xlsx), CSV, QuickBooks OFX &amp; JSON.</p>
         </div>
-        <span class="tool-card-link">Using Now &rarr;</span>
+        <span class="tool-card-link">Open Tool &rarr;</span>
       </a>
     </div>
   </section>
-<footer class="site-footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p></footer>
-  <script src="nav.js" defer></script>
+
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
 </body>
 </html>
