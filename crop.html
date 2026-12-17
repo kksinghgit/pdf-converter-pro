@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Crop PDF &amp; Shipping Label Cropper â€” Amazon, Flipkart &amp; Meesho 4x6 Thermal</title>
+  <meta name="description" content="Crop PDF margins or convert A4 Amazon, Flipkart, Meesho, and courier shipping labels into 4x6 thermal printer size locally in your browser. 100% private." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/crop.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf.min.js" defer></script>
+  <script src="pdf-lib.min.js" defer></script>
+  <style>
+    .crop-workspace {
+      display: none; margin-top: 16px;
+    }
+    .preset-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+      padding: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+      align-items: center;
+    }
+    .preset-btn {
+      padding: 6px 12px; background: #fff; border: 1px solid #cbd5e1;
+      border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #334155;
+    }
+    .preset-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .preset-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .crop-options {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      margin-bottom: 12px; font-size: 0.88rem; color: #334155;
+    }
+    .page-nav-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 10px 14px; background: #0f172a; color: #fff; border-radius: 8px 8px 0 0;
+    }
+    .page-nav-bar button {
+      padding: 5px 11px; background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; cursor: pointer;
+    }
+    .page-nav-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pdf-stage-wrap {
+      position: relative; background: #e2e8f0; border: 1px solid #cbd5e1; border-top: none;
+      border-radius: 0 0 8px 8px; padding: 14px; overflow: auto; text-align: center;
+    }
+    .pdf-stage {
+      position: relative; display: inline-block; box-shadow: 0 6px 18px rgba(15,23,42,0.15);
+      background: #fff; user-select: none; touch-action: none;
+    }
+    #pdfCanvas { display: block; max-width: 100%; height: auto; }
+    .crop-shade {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.35); pointer-events: none;
+    }
+    .crop-box {
+      position: absolute; border: 2px solid #2563eb; background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.42);
+      cursor: move; touch-action: none; box-sizing: border-box;
+    }
+    .crop-handle {
+      position: absolute; width: 12px; height: 12px; background: #2563eb;
+      border: 2px solid #fff; border-radius: 2px;
+    }
+    .crop-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+    .crop-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+    .crop-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+    .crop-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+    .crop-dim-badge {
+      position: absolute; bottom: 4px; left: 4px; background: rgba(15,23,42,0.85);
+      color: #fff; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">PDF Suite</a>
+    <button type="button" class="mobile-toggle" aria-label="Toggle Menu">&#9776; Tools</button>
+    <div class="nav-links">
+      <a href="index.html">PDF to Excel</a>
+      <a href="compress.html">Compress</a>
+      <a href="merge.html">Merge</a>
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-btn active">All 12 PDF Tools &#9662;</button>
+        <div class="dropdown-menu">
+          <a href="index.html"><span class="tool-title">PDF to Excel</span><span class="tool-desc">Bank statements &amp; tables to XLSX/CSV</span></a>
+          <a href="word.html"><span class="tool-title">PDF to Word</span><span class="tool-desc">Editable DOCX document export</span></a>
+          <a href="jpeg.html"><span class="tool-title">PDF to JPEG</span><span class="tool-desc">Render pages as high-res images</span></a>
+          <a href="compress.html"><span class="tool-title">Compress PDF</span><span class="tool-desc">Shrink PDF file size locally</span></a>
+          <a href="merge.html"><span class="tool-title">Merge PDF</span><span class="tool-desc">Combine &amp; reorder multiple PDFs</span></a>
+          <a href="split.html"><span class="tool-title">Split PDF</span><span class="tool-desc">Extract ranges or burst to ZIP</span></a>
+          <a href="img-to-pdf.html"><span class="tool-title">Images to PDF</span><span class="tool-desc">JPG, PNG &amp; WebP photos to PDF</span></a>
+          <a href="organize.html"><span class="tool-title">Rotate &amp; Delete</span><span class="tool-desc">Fix sideways scans &amp; remove pages</span></a>
+          <a href="stamp.html"><span class="tool-title">Page Numbers &amp; Stamp</span><span class="tool-desc">Add watermarks &amp; page numbering</span></a>
+          <a href="unlock.html"><span class="tool-title">Unlock PDF</span><span class="tool-desc">Remove password permanently</span></a>
+          <a href="sign.html"><span class="tool-title">Sign PDF</span><span class="tool-desc">Draw or upload signature &amp; stamp</span></a>
+          <a href="crop.html" class="active"><span class="tool-title">Crop PDF &amp; Labels</span><span class="tool-desc">Trim margins &amp; 4&times;6 shipping labels</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Crop PDF &amp; Shipping Label Cropper</h1>
+      <p class="subtitle">Trim whitespace margins or crop A4 Amazon, Flipkart, Meesho &amp; courier shipping labels to 4&times;6 thermal size. 100% browser-based.</p>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your PDF or shipping label here</strong> or click to browse</p>
+        <span class="hint">Drag the blue crop box corners or pick an instant e-commerce label preset below</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div id="status"></div>
+
+      <div id="cropWorkspace" class="crop-workspace">
+        <div class="preset-bar">
+          <strong style="font-size:0.86rem; color:#0f172a;">Quick Presets:</strong>
+          <button type="button" class="preset-btn active" data-preset="custom">Custom Drag Box</button>
+          <button type="button" class="preset-btn" data-preset="flipkart">Flipkart Label (Top Half)</button>
+          <button type="button" class="preset-btn" data-preset="meesho">Meesho Label (Top 42%)</button>
+          <button type="button" class="preset-btn" data-preset="amazon">Amazon / Shiprocket 4&times;6</button>
+          <button type="button" class="preset-btn" data-preset="trim">Trim Page Margins (5%)</button>
+        </div>
+
+        <div class="crop-options">
+          <label><input type="radio" name="applyScope" value="all" checked /> Apply to <strong>All Pages</strong> (Best for batch labels)</label>
+          <label><input type="radio" name="applyScope" value="current" /> Apply to <strong>Current Page Only</strong></label>
+          <label><input type="checkbox" id="fitThermal" /> Scale output to standard <strong>4&times;6 inch thermal page</strong></label>
+        </div>
+
+        <div class="page-nav-bar">
+          <div>
+            <button type="button" id="prevPageBtn">&larr; Prev</button>
+            <span id="pageIndicator" style="margin:0 10px; font-size:0.9rem;">Page 1 of 1</span>
+            <button type="button" id="nextPageBtn">Next &rarr;</button>
+          </div>
+          <span style="font-size:0.82rem; color:#cbd5e1;">Drag box or corners to adjust</span>
+        </div>
+
+        <div class="pdf-stage-wrap">
+          <div id="pdfStage" class="pdf-stage" style="overflow:hidden;">
+            <canvas id="pdfCanvas"></canvas>
+            <div id="cropBox" class="crop-box" style="left:10%; top:10%; width:80%; height:80%;">
+              <div class="crop-handle nw" data-dir="nw"></div>
+              <div class="crop-handle ne" data-dir="ne"></div>
+              <div class="crop-handle sw" data-dir="sw"></div>
+              <div class="crop-handle se" data-dir="se"></div>
+              <div id="cropDimBadge" class="crop-dim-badge">80% &times; 80%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:16px;">
+          <button id="cropDownloadBtn" disabled>Crop &amp; Download PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="promo-card" style="margin-bottom:16px;">
+        <h3>100% Local &amp; Private</h3>
+        <p>Your shipping manifests, customer addresses, and PDFs never leave your browser.</p>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="crop.js" defer></script>
+  <script src="nav.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+</body>
+</html>
