@@ -138,3 +138,85 @@
     margin-top: 4px;
   }
 }
+
+/* === Homepage All-Tools Showcase Grid === */
+.tools-showcase {
+  max-width: 1180px;
+  margin: 28px auto 12px;
+  padding: 0 20px;
+}
+.tools-showcase-header {
+  margin-bottom: 16px;
+}
+.tools-showcase-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+.tools-showcase-header p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  border-color: #93c5fd;
+}
+.tool-card.current-tool {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.tool-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+.tool-card.current-tool .tool-badge {
+  background: #2563eb;
+  color: #ffffff;
+}
+.tool-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: #0f172a;
+}
+.tool-card p {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #475569;
+}
+.tool-card-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #2563eb;
+}
