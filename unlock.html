@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Unlock PDF â€” Remove Password from Bank Statement &amp; Aadhaar PDF</title>
+  <meta name="description" content="Permanently unlock password-protected bank e-statements, credit card bills, and Aadhaar PDFs locally in your browser. 100% private, zero uploads." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/unlock.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf.min.js" defer></script>
+  <script src="pdf-lib.min.js" defer></script>
+  <style>
+    .unlock-panel {
+      display: none; margin: 16px 0; padding: 16px; background: #f8fafc;
+      border: 1px solid #e2e8f0; border-radius: 8px;
+    }
+    .unlock-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px;
+    }
+    .unlock-row input[type="password"], .unlock-row input[type="text"] {
+      flex: 1; min-width: 220px; padding: 10px 12px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;
+    }
+    .toggle-pw {
+      padding: 10px 12px; border: 1px solid #cbd5e1; background: #fff;
+      color: #334155; border-radius: 6px; cursor: pointer; font-size: 0.88rem;
+    }
+    .quality-note {
+      margin-top: 10px; font-size: 0.82rem; color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">PDF Suite</a>
+    <button type="button" class="mobile-toggle" aria-label="Toggle Menu">&#9776; Tools</button>
+    <div class="nav-links">
+      <a href="index.html">PDF to Excel</a>
+      <a href="compress.html">Compress</a>
+      <a href="merge.html">Merge</a>
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-btn active">All 10 PDF Tools &#9662;</button>
+        <div class="dropdown-menu">
+          <a href="index.html"><span class="tool-title">PDF to Excel</span><span class="tool-desc">Bank statements &amp; tables to XLSX/CSV</span></a>
+          <a href="word.html"><span class="tool-title">PDF to Word</span><span class="tool-desc">Editable DOCX document export</span></a>
+          <a href="jpeg.html"><span class="tool-title">PDF to JPEG</span><span class="tool-desc">Render pages as high-res images</span></a>
+          <a href="compress.html"><span class="tool-title">Compress PDF</span><span class="tool-desc">Shrink PDF file size locally</span></a>
+          <a href="merge.html"><span class="tool-title">Merge PDF</span><span class="tool-desc">Combine &amp; reorder multiple PDFs</span></a>
+          <a href="split.html"><span class="tool-title">Split PDF</span><span class="tool-desc">Extract ranges or burst to ZIP</span></a>
+          <a href="img-to-pdf.html"><span class="tool-title">Images to PDF</span><span class="tool-desc">JPG, PNG &amp; WebP photos to PDF</span></a>
+          <a href="organize.html"><span class="tool-title">Rotate &amp; Delete</span><span class="tool-desc">Fix sideways scans &amp; remove pages</span></a>
+          <a href="stamp.html"><span class="tool-title">Page Numbers &amp; Stamp</span><span class="tool-desc">Add watermarks &amp; page numbering</span></a>
+          <a href="unlock.html" class="active"><span class="tool-title">Unlock PDF</span><span class="tool-desc">Remove password from bank/Aadhaar PDFs</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Unlock / Remove PDF Password</h1>
+      <p class="subtitle">Permanently remove password protection from bank e-statements, bills &amp; Aadhaar PDFs. 100% browser-based.</p>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your locked PDF here</strong> or click to browse</p>
+        <span class="hint">Your password and PDF never leave your device</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div id="unlockPanel" class="unlock-panel">
+        <label for="pdfPassword" style="font-weight:600; color:#0f172a;">Enter PDF Password</label>
+        <div class="unlock-row">
+          <input type="password" id="pdfPassword" placeholder="Enter current PDF password" autocomplete="off" />
+          <button type="button" id="togglePwBtn" class="toggle-pw">Show</button>
+          <button type="button" id="unlockBtn">Unlock &amp; Download PDF</button>
+        </div>
+        <p class="quality-note">Tip: For e-Aadhaar, the password is the first 4 letters of your name in CAPITAL LETTERS followed by your birth year (YYYY).</p>
+      </div>
+
+      <div id="status"></div>
+
+      <div id="summaryCards" class="summary-cards" style="display:none;">
+        <div class="card"><span>File Name</span><strong id="statFile" style="font-size:0.95rem; word-break:break-all;">-</strong></div>
+        <div class="card credit"><span>Pages Unlocked</span><strong id="statPages">0</strong></div>
+      </div>
+
+      <div class="btn-group">
+        <button id="downloadAgainBtn" style="display:none;">Download Unlocked PDF Again</button>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="promo-card" style="margin-bottom:16px;">
+        <h3>100% Local Processing</h3>
+        <p>Zero server uploads. Your passwords, bank statements, and IDs never leave your browser memory.</p>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="unlock.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+  <script src="nav.js" defer></script>
+</body>
+</html>
