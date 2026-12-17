@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free PDF Compressor â€” Reduce PDF Size in Browser</title>
+  <meta name="description" content="Compress PDF files locally in your browser. 100% private, zero uploads." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/compress.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf.min.js" defer></script>
+  <script src="pdf-lib.min.js" defer></script>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">PDF to Excel &amp; Accounting</a>
+    <a href="word.html">PDF to Word</a>
+    <a href="jpeg.html">PDF to JPEG</a>
+    <a href="compress.html" class="active">Compress PDF</a>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Compress PDF</h1>
+      <p class="subtitle">100% browser-based. Your files never leave your device.</p>
+
+      <div class="mode-bar">
+        <label><input type="radio" name="compressLevel" value="extreme" /> Extreme (Smallest size, ~96 DPI)</label>
+        <label><input type="radio" name="compressLevel" value="recommended" checked /> Recommended (Balanced, ~144 DPI)</label>
+        <label><input type="radio" name="compressLevel" value="lossless" /> Light / Lossless (Strip metadata only)</label>
+      </div>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your PDF here</strong> or click to browse</p>
+        <span class="hint">Supports scanned documents &amp; multi-page PDFs</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div id="status"></div>
+
+      <div id="summaryCards" class="summary-cards" style="display:none;">
+        <div class="card"><span>Original Size</span><strong id="origSize">0 KB</strong></div>
+        <div class="card credit"><span>Compressed Size</span><strong id="compSize">0 KB</strong></div>
+        <div class="card"><span>Saved</span><strong id="savedPct">0%</strong></div>
+      </div>
+
+      <div class="btn-group">
+        <button id="downloadPdfBtn" disabled>Download Compressed PDF</button>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="ad-slot"><span>Advertisement Space (300&times;250)</span></div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="compress.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+</body>
+</html>

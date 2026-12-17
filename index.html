@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free PDF & Bank Statement to Excel Converter</title><meta name="description" content="Convert PDF statements to Excel, CSV, QuickBooks OFX & JSON locally in your browser." /><link rel="canonical" href="https://pages.dev/" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf.min.js" defer></script>
+  <script src="xlsx.full.min.js" defer></script><script src="tesseract.min.js" defer></script>
+</head>
+<body><nav class="top-nav"><a href="index.html" class="active">PDF to Excel &amp; Accounting</a><a href="word.html">PDF to Word</a><a href="jpeg.html">PDF to JPEG</a><a href="compress.html">Compress PDF</a></nav>
+  <div class="app-layout"><div class="main-panel">
+    <h1>PDF & Bank Statement to Excel</h1>
+    <p class="subtitle">100% browser-based. Your financial data never leaves your device.</p>
+
+    <div class="mode-bar">
+      <label><input type="radio" name="parseMode" value="bank" checked /> Smart Bank Statement (Date, Debit, Credit, Balance)</label>
+      <label><input type="radio" name="parseMode" value="raw" /> Raw PDF Table</label>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+      <p><strong>Drop your PDF statement here</strong> or click to browse</p>
+      <span class="hint">Supports global bank e-statements &amp; password-protected PDFs</span>
+      <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+    </div>
+
+    <div id="passwordBox" class="password-box" style="display:none;">
+      <input type="password" id="pdfPassword" placeholder="Enter PDF password" />
+      <button id="unlockBtn" type="button">Unlock PDF</button>
+    </div>
+
+    <div id="status"></div>
+
+    <div id="summaryCards" class="summary-cards" style="display:none;">
+      <div class="card"><span>Transactions</span><strong id="statCount">0</strong></div>
+      <div class="card debit"><span>Total Debit</span><strong id="statDebit">0.00</strong></div>
+      <div class="card credit"><span>Total Credit</span><strong id="statCredit">0.00</strong></div>
+    </div>
+
+    <div class="btn-group">
+      <button id="downloadExcelBtn" disabled>Download Excel (.xlsx)</button>
+      <button id="downloadCsvBtn" disabled>Download CSV (.csv)</button><button id="downloadOfxBtn" disabled>QuickBooks / Xero (.ofx)</button><button id="downloadJsonBtn" disabled>Download JSON (.json)</button>
+    </div>
+
+    <div id="previewWrapper" class="preview-wrapper" style="display:none;">
+      <h3>Preview (<span id="rowCount">0</span> rows)</h3>
+      <div class="table-scroll">
+        <table id="previewTable"></table>
+      </div>
+    </div>
+  </div>
+    <aside class="ad-sidebar">
+      <div class="ad-slot">
+        <span>Advertisement Space (300×250)</span>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3><p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p><a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+  <script src="ocr.js" defer></script><script src="jszip.min.js" defer></script><script src="export.js" defer></script><script src="parser.js" defer></script><script src="app.js" defer></script>
+<footer class="site-footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p></footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

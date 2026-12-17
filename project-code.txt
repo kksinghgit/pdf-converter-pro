@@ -1,0 +1,85 @@
+﻿==================== main.js ====================
+const {app,BrowserWindow,shell}=require("electron"),path=require("path");function createWindow(){const w=new BrowserWindow({width:1280,height:820,title:"PDF Converter Pro",webPreferences:{contextIsolation:true,nodeIntegration:false}});w.setMenuBarVisibility(false);w.loadFile(path.join(__dirname,"dist","index.html"));w.webContents.setWindowOpenHandler(({url})=>{shell.openExternal(url);return{action:"deny"};});}app.whenReady().then(createWindow);app.on("window-all-closed",()=>{if(process.platform!=="darwin")app.quit();});
+
+
+
+==================== package.json ====================
+{
+  "name": "pdf-converter-pro",
+  "version": "1.0.0",
+  "description": "Offline PDF and Bank Statement Converter",
+  "author": "PDF Converter Suite",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "npmRebuild": false,
+    "appId": "com.pdfconvertersuite.app",
+    "productName": "PDF Converter Pro",
+    "files": [
+      "main.js",
+      "dist/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
+
+
+
+==================== README.md ====================
+
+
+
+
+==================== .github\workflows\build.yml ====================
+name: Build Mac and Linux Installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --mac dmg
+          - os: ubuntu-latest
+            args: --linux AppImage
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-package-lock
+
+      - name: Build & Publish Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder ${{ matrix.args }} --publish always
+
+
+
