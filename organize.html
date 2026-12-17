@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Rotate &amp; Delete PDF Pages â€” Organize PDF Pages in Browser</title>
+  <meta name="description" content="Rotate sideways scanned pages, delete blank or unwanted pages, and reorder PDF pages locally in your browser. 100% private, zero uploads." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/organize.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf.min.js" defer></script>
+  <script src="pdf-lib.min.js" defer></script>
+  <style>
+    .bulk-bar {
+      display: none; flex-wrap: wrap; gap: 8px; margin: 14px 0;
+      padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    }
+    .bulk-bar button {
+      padding: 6px 12px; font-size: 0.85rem; border: 1px solid #cbd5e1;
+      background: #fff; color: #1e293b; border-radius: 6px; cursor: pointer;
+    }
+    .bulk-bar button:hover { background: #f1f5f9; }
+    .pages-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 14px; margin: 16px 0;
+    }
+    .page-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .page-thumb-wrap {
+      width: 120px; height: 155px; display: flex; align-items: center; justify-content: center;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden;
+    }
+    .page-thumb-wrap canvas {
+      max-width: 112px; max-height: 147px; transition: transform 0.2s ease;
+    }
+    .page-label { font-size: 0.84rem; font-weight: 600; color: #0f172a; }
+    .page-controls { display: flex; gap: 5px; }
+    .page-controls button {
+      padding: 4px 8px; font-size: 0.82rem; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; border-radius: 5px; cursor: pointer;
+    }
+    .page-controls button:hover { background: #f1f5f9; }
+    .page-controls button.del-btn { color: #dc2626; border-color: #fecaca; }
+    .page-controls button.del-btn:hover { background: #fef2f2; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">PDF to Excel &amp; Accounting</a>
+    <a href="word.html">PDF to Word</a>
+    <a href="jpeg.html">PDF to JPEG</a>
+    <a href="compress.html">Compress PDF</a>
+    <a href="merge.html">Merge PDF</a>
+    <a href="split.html">Split PDF</a>
+    <a href="img-to-pdf.html">Images to PDF</a>
+    <a href="organize.html" class="active">Rotate &amp; Delete</a>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Rotate &amp; Delete PDF Pages</h1>
+      <p class="subtitle">Fix sideways scans, delete unwanted pages, and save a clean PDF. 100% browser-based.</p>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your PDF here</strong> or click to browse</p>
+        <span class="hint">Preview thumbnails for every page and rotate or delete individually or in bulk</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div id="status"></div>
+
+      <div id="bulkBar" class="bulk-bar">
+        <button type="button" id="rotateAllLeftBtn">&#8634; Rotate All Left 90&deg;</button>
+        <button type="button" id="rotateAllRightBtn">&#8635; Rotate All Right 90&deg;</button>
+        <button type="button" id="resetPagesBtn">Reset Original Pages</button>
+      </div>
+
+      <div id="pagesGrid" class="pages-grid"></div>
+
+      <div id="summaryCards" class="summary-cards" style="display:none;">
+        <div class="card"><span>Original Pages</span><strong id="statOrig">0</strong></div>
+        <div class="card credit"><span>Remaining Pages</span><strong id="statKeep">0</strong></div>
+        <div class="card debit"><span>Deleted Pages</span><strong id="statDel">0</strong></div>
+      </div>
+
+      <div class="btn-group">
+        <button id="savePdfBtn" disabled>Save &amp; Download PDF</button>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="promo-card" style="margin-bottom:16px;">
+        <h3>100% Local Processing</h3>
+        <p>Zero server uploads. Your bank statements and PDFs stay strictly in your browser memory.</p>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="organize.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+</body>
+</html>
