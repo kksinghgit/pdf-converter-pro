@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://pdf-converter-pro-6d0.pages.dev/sitemap.xml
