@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Split &amp; Extract PDF â€” Split Pages or Download ZIP in Browser</title>
+  <meta name="description" content="Extract specific page ranges or split every PDF page into separate files as a ZIP archive. 100% browser-based and private." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/split.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf-lib.min.js" defer></script>
+  <script src="jszip.min.js" defer></script>
+  <style>
+    .range-box {
+      margin: 16px 0; padding: 14px 16px; background: #f8fafc;
+      border: 1px solid #e2e8f0; border-radius: 8px;
+    }
+    .range-box label { display: block; font-weight: 600; margin-bottom: 6px; color: #0f172a; }
+    .range-box input[type="text"] {
+      width: 100%; max-width: 420px; padding: 9px 12px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;
+    }
+    .range-hint { display: block; margin-top: 6px; font-size: 0.82rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">PDF to Excel &amp; Accounting</a>
+    <a href="word.html">PDF to Word</a>
+    <a href="jpeg.html">PDF to JPEG</a>
+    <a href="compress.html">Compress PDF</a>
+    <a href="merge.html">Merge PDF</a>
+    <a href="split.html" class="active">Split PDF</a>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Split &amp; Extract PDF</h1>
+      <p class="subtitle">Extract custom page ranges or split every page into a ZIP. 100% browser-based.</p>
+
+      <div class="mode-bar">
+        <label><input type="radio" name="splitMode" value="extract" checked /> Extract Page Range (Single PDF)</label>
+        <label><input type="radio" name="splitMode" value="burst" /> Split All Pages into Separate PDFs (.zip)</label>
+      </div>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your PDF here</strong> or click to browse</p>
+        <span class="hint">Supports multi-page documents &amp; reports</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div id="rangeBox" class="range-box" style="display:none;">
+        <label for="pageRangeInput">Pages to Extract (Total pages: <span id="maxPagesLabel">0</span>)</label>
+        <input type="text" id="pageRangeInput" placeholder="e.g. 1-3, 5, 8-10" />
+        <span class="range-hint">Enter single pages or ranges separated by commas (for example: 1-2, 4, 7-9).</span>
+      </div>
+
+      <div id="status"></div>
+
+      <div id="summaryCards" class="summary-cards" style="display:none;">
+        <div class="card"><span>File Name</span><strong id="statFile" style="font-size:0.95rem; word-break:break-all;">-</strong></div>
+        <div class="card"><span>Total Pages</span><strong id="statTotal">0</strong></div>
+        <div class="card credit"><span>Selected Output</span><strong id="statSelected">0 pages</strong></div>
+      </div>
+
+      <div class="btn-group">
+        <button id="splitBtn" disabled>Extract &amp; Download PDF</button>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="promo-card" style="margin-bottom:16px;">
+        <h3>100% Local Processing</h3>
+        <p>Zero server uploads. Your bank statements and PDFs stay strictly in your browser memory.</p>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="split.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+</body>
+</html>
