@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Flatten PDF Forms &amp; Strip Metadata â€” Lock PDF Fields in Browser</title>
+  <meta name="description" content="Flatten fillable PDF forms so fields cannot be edited or altered, and strip hidden author, software, and title metadata locally in your browser." />
+  <link rel="canonical" href="https://pdf-converter-pro-6d0.pages.dev/flatten.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="pdf-lib.min.js" defer></script>
+  <style>
+    .meta-box {
+      display: none; margin: 16px 0; padding: 14px 16px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+    }
+    .meta-table {
+      width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px;
+    }
+    .meta-table td {
+      padding: 6px 8px; border-bottom: 1px solid #e2e8f0; color: #334155;
+    }
+    .meta-table td:first-child {
+      font-weight: 600; width: 140px; color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">PDF Suite</a>
+    <button type="button" class="mobile-toggle" aria-label="Toggle Menu">&#9776; Tools</button>
+    <div class="nav-links">
+      <a href="index.html">PDF to Excel</a>
+      <a href="compress.html">Compress</a>
+      <a href="merge.html">Merge</a>
+      <div class="nav-dropdown">
+        <button type="button" class="dropdown-btn active">All 14 PDF Tools &#9662;</button>
+        <div class="dropdown-menu">
+          <a href="index.html"><span class="tool-title">PDF to Excel</span><span class="tool-desc">Bank statements &amp; tables to XLSX/CSV</span></a>
+          <a href="word.html"><span class="tool-title">PDF to Word</span><span class="tool-desc">Editable DOCX document export</span></a>
+          <a href="jpeg.html"><span class="tool-title">PDF to JPEG</span><span class="tool-desc">Render pages as high-res images</span></a>
+          <a href="compress.html"><span class="tool-title">Compress PDF</span><span class="tool-desc">Shrink PDF file size locally</span></a>
+          <a href="merge.html"><span class="tool-title">Merge PDF</span><span class="tool-desc">Combine &amp; reorder multiple PDFs</span></a>
+          <a href="split.html"><span class="tool-title">Split PDF</span><span class="tool-desc">Extract ranges or burst to ZIP</span></a>
+          <a href="img-to-pdf.html"><span class="tool-title">Images to PDF</span><span class="tool-desc">JPG, PNG &amp; WebP photos to PDF</span></a>
+          <a href="organize.html"><span class="tool-title">Rotate &amp; Delete</span><span class="tool-desc">Fix sideways scans &amp; remove pages</span></a>
+          <a href="stamp.html"><span class="tool-title">Page Numbers &amp; Stamp</span><span class="tool-desc">Add watermarks &amp; page numbering</span></a>
+          <a href="unlock.html"><span class="tool-title">Unlock PDF</span><span class="tool-desc">Remove password permanently</span></a>
+          <a href="sign.html"><span class="tool-title">Sign PDF</span><span class="tool-desc">Draw or upload signature &amp; stamp</span></a>
+          <a href="crop.html"><span class="tool-title">Crop PDF &amp; Labels</span><span class="tool-desc">Trim margins &amp; 4&times;6 shipping labels</span></a>
+          <a href="grayscale.html"><span class="tool-title">Grayscale / B&amp;W PDF</span><span class="tool-desc">Save printer ink &amp; shrink scans</span></a>
+          <a href="flatten.html" class="active"><span class="tool-title">Flatten &amp; Clean PDF</span><span class="tool-desc">Lock form fields &amp; strip metadata</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <div class="main-panel">
+      <h1>Flatten PDF Forms &amp; Clean Metadata</h1>
+      <p class="subtitle">Lock interactive form fields into permanent static text and scrub hidden author/software metadata before sharing. 100% browser-based.</p>
+
+      <div class="mode-bar">
+        <label><input type="checkbox" id="optFlatten" checked /> Flatten Form Fields (Make filled inputs non-editable)</label>
+        <label><input type="checkbox" id="optCleanMeta" checked /> Strip Hidden Metadata (Author, Creator, Producer, Keywords)</label>
+      </div>
+
+      <div id="dropZone" class="drop-zone">
+        <p><strong>Drop your PDF here</strong> or click to browse</p>
+        <span class="hint">Inspect existing document metadata &amp; form fields before downloading</span>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <div id="status"></div>
+
+      <div id="metaBox" class="meta-box">
+        <strong style="color:#0f172a;">Detected PDF Properties &amp; Metadata:</strong>
+        <table class="meta-table" id="metaTable"></table>
+      </div>
+
+      <div class="btn-group">
+        <button id="processBtn" disabled>Flatten, Clean &amp; Download PDF</button>
+      </div>
+    </div>
+
+    <aside class="ad-sidebar">
+      <div class="promo-card" style="margin-bottom:16px;">
+        <h3>100% Local &amp; Private</h3>
+        <p>Zero server uploads. Your tax forms, applications, and documents stay strictly in your browser.</p>
+      </div>
+      <div class="promo-card">
+        <h3>Want Desktop Application?</h3>
+        <p>Run 100% offline on Windows, Mac &amp; Linux with zero browser limits.</p>
+        <a href="download.html" class="promo-btn">Click Here</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="flatten.js" defer></script>
+  <script src="nav.js" defer></script>
+  <footer class="site-footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <p style="margin:8px 0 0;">&copy; 2026 PDF Converter Suite. Processed 100% locally in your browser.</p>
+  </footer>
+</body>
+</html>
